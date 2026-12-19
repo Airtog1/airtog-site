@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airtog.co.uk/sitemap.xml

@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>AirTog</title>
+  <rect width="64" height="64" rx="14" fill="#121712"/>
+  <path d="M9 54L27.2 10H36.8L55 54H44.7L40.8 44H23.2L19.3 54H9Z" fill="#F2EFE7"/>
+  <path d="M32 22L37.2 35H26.8L32 22Z" fill="#121712"/>
+  <rect x="24" y="36" width="16" height="5" rx="2.5" fill="#E56F2D"/>
+</svg>
