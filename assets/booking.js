@@ -7,7 +7,7 @@ var css='#bk{position:fixed;inset:0;margin:0;max-width:none;max-height:none;widt
 +'#bk .b{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;height:56px;padding:0 24px;margin-top:10px;border:0;font:700 12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:#d9b977;color:#141a10;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}#bk .c{background:#f8f5ec}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var d=document.createElement('dialog');d.id='bk';d.setAttribute('aria-labelledby','bkt');
-d.innerHTML='<div class="s"><div class="p"><button class="x" aria-label="Close">×</button></div><small>AirTog · Booking 2027/28</small><h2 id="bkt">Let’s film your course.</h2><p>Aerial photography and film across the UK, Ireland and Europe.</p><a class="b">Email James <span>↗\uFE0E</span></a><button class="b c">Copy email address <span>⧉</span></button></div>';
+d.innerHTML='<div class="s"><div class="p"><button class="x" aria-label="Close">×</button></div><small>AirTog · Booking 2027/28</small><h2 id="bkt">Let’s film your course.</h2><p>Aerial photography and film across the UK, Ireland and Europe.</p><a class="b">Email AirTog <span>↗\uFE0E</span></a><button class="b c">Copy email address <span>⧉</span></button></div>';
 document.body.appendChild(d);
 var go=d.querySelector('a.b'),copy=d.querySelector('.c');
 d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.x'))d.close()});
