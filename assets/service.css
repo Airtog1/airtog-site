@@ -1,0 +1,9 @@
+/* Service page course photos and questions. Remove this file, its <link> and the two sections to roll back. */
+.courses-note{margin:14px 0 0;opacity:.75;line-height:1.7}
+.courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 24px}
+.courses figure{margin:0}.courses img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.courses figcaption{margin-top:8px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:24px}
+.faq>div{border-top:1px solid rgba(127,127,127,.35);padding:20px 0}
+.faq h3{margin:0 0 8px;font:400 1.35rem/1.25 Georgia,serif}.faq p{margin:0;line-height:1.7;font-size:.95rem;opacity:.8}.faq a{text-decoration:underline}
+@media (width<=760px){.courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.faq{grid-template-columns:1fr}}
