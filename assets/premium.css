@@ -36,3 +36,4 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @media (prefers-reduced-motion:reduce){.work-card img,.film-card img{transition:none}}
 #photos>a{letter-spacing:.24em}
 .work-meta strong{line-height:1.08}.approach-content h2{line-height:1}
+.wordmark{display:block}.wordmark img{display:block;height:46px;width:auto}footer .wordmark img{height:112px}@media (width<=760px){.wordmark img{height:36px}footer .wordmark img{height:104px}}

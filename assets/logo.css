@@ -1,0 +1,3 @@
+.wordmark{display:block}.wordmark img{display:block;height:46px;width:auto}footer .wordmark img{height:112px}@media (width<=760px){.wordmark img{height:36px}footer .wordmark img{height:104px}}
+a.wordmark img{position:static;inset:auto;max-width:none;object-fit:contain}
+footer.site-footer .wordmark img[src*="light"]{height:40px}
