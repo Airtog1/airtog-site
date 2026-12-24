@@ -79,3 +79,5 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .services-intro .button--dark{margin-top:22px!important}
 #photos iframe{height:510px!important}
 }
+.hero h1 .h1-kw{display:block;font:700 .78rem/1.5 Arial,Helvetica,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin:0 0 18px;color:#fff}
+.hero .hero-eyebrow{margin-bottom:14px!important}@media (width<=760px){.hero h1 .h1-kw{font-size:.68rem;letter-spacing:.08em;margin-bottom:14px}}
