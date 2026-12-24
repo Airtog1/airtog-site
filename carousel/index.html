@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Spin through AirTog drone photography from golf courses."><link rel="canonical" href="https://airtog.co.uk/carousel/"><link rel="icon" href="/favicon.svg"><title>AirTog course carousel</title><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#070c08;color:#f7f6ef;font-family:Arial,sans-serif}
+#st{position:fixed;inset:0;perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 55%,#1a2a1f,#070c08 70%)}
+#ring{position:absolute;left:50%;top:52%;transform-style:preserve-3d}
+.cd{position:absolute;border-radius:14px;overflow:hidden;background:#101a13;box-shadow:0 24px 60px #000c;backface-visibility:hidden}.cd img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+header{position:fixed;z-index:5;left:0;right:0;top:0;padding:14px 0 0;text-align:center;pointer-events:none}
+header b{letter-spacing:.3em;font-size:13px}h1{font:400 clamp(28px,7vw,52px) Georgia,serif;margin:14px 8px 2px}#n{font-size:13px;opacity:.7}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px 14px 20px;scrollbar-width:none}
+button{font:700 13px Arial;color:#f7f6ef;background:#000b;border:1px solid #fff5;border-radius:30px;padding:11px 15px;white-space:nowrap;cursor:pointer}button.on{background:#e56f2d;border-color:#e56f2d}
+#hint{position:fixed;z-index:5;left:0;right:0;bottom:80px;text-align:center;font-size:13px;opacity:.65;pointer-events:none}
+#full{position:fixed;z-index:10;inset:0;background:#000f;display:none;touch-action:none}#full.on{display:block}#full img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#x{position:absolute;right:14px;top:14px}
+</style></head><body><a href="/" style="position:fixed;z-index:7;left:12px;top:12px;color:#f7f6ef;font:700 12px Arial;text-decoration:none;background:#000b;border:1px solid #fff6;border-radius:30px;padding:9px 12px">&#8249; AirTog</a><div id="st"><div id="ring"></div></div><header><b>AIRTOG</b><h1></h1><div id="n"></div></header>
+<div id="hint">Swipe to spin &middot; tap a photo to open it</div><nav></nav><div id="full"><img alt=""><button id="x">Close</button></div>
+<script>
+var M=[["Ballybunion", 40], ["Ballyliffin", 76], ["Camberley Heath", 16], ["De Pan", 96], ["Ganton", 72], ["Kingsbarns", 11], ["Lofoten Links", 87], ["Muirfield", 146], ["North Berwick", 132], ["Perranporth", 70], ["Portmarnock", 136], ["Portstewart", 27], ["Royal Cinque Ports", 92], ["Royal St George's", 44], ["Sheringham", 87], ["St Andrews Old Course", 50], ["St Enodoc", 72], ["Swinley Forest", 121]],F={},asked={},STEP=30,K=4;
+var ring=document.getElementById('ring'),st=document.getElementById('st'),nav=document.querySelector('nav'),full=document.getElementById('full'),big=full.querySelector('img');
+var c=0,a=0,v=0,t=null,down=null,moved=0,cw,ch,rad,cards=[],open=-1,auto=1,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pad(i){return (i<10?'0':'')+i}
+function mod(i){var n=M[c][1];return ((i%n)+n)%n}
+function get(ci,j){var k='c'+pad(ci)+'-'+Math.floor(j/24);if(F[k])return 'data:image/webp;base64,'+F[k][j%24];
+if(!asked[k]){asked[k]=1;var s=document.createElement('script');s.src=k+'.js';s.onload=paint;s.onerror=function(){asked[k]=0;s.remove()};document.body.appendChild(s)}return ''}
+function size(){var p=innerWidth<innerHeight;cw=p?Math.round(innerWidth*.72):Math.min(560,Math.round(innerWidth*.4));ch=Math.round(cw*(p?.82:.68));rad=Math.round(cw/2/Math.tan(STEP*Math.PI/360))+24;
+cards.forEach(function(d){d.style.width=cw+'px';d.style.height=ch+'px';d.style.left=-cw/2+'px';d.style.top=-ch/2+'px';d.j=null})}
+for(var i=0;i<2*K+1;i++){var d=document.createElement('div');d.className='cd';d.innerHTML='<img alt="">';ring.appendChild(d);cards.push(d)}
+function paint(){var mid=Math.round(-a/STEP);ring.style.transform='translateZ('+(-rad)+'px) rotateY('+a+'deg)';for(var o=-K;o<=K;o++){var i=mid+o,d=cards[((i%(2*K+1))+2*K+1)%(2*K+1)],j=mod(i),key=c+':'+i;
+var u=get(c,j);if(d.j!==key||(u&&!d.ok)){d.j=key;d.idx=j;d.ok=!!u;var im=d.firstChild;if(u){im.src=u;im.alt=M[c][0]+' photo '+(j+1);im.style.display=''}else im.style.display='none';d.style.transform='rotateY('+i*STEP+'deg) translateZ('+rad+'px)'}
+var far=Math.abs(i*STEP+a);d.style.visibility=far>100?'hidden':'visible';d.style.filter='brightness('+Math.max(.25,1-far/130)+')'}
+document.getElementById('n').textContent=(mod(mid)+1)+' of '+M[c][1]}
+function course(i){c=i;a=0;v=0;t=null;document.querySelector('h1').textContent=M[c][0];cards.forEach(function(d){d.j=null});[].forEach.call(nav.children,function(b,k){b.className=k==c?'on':''});var b=nav.children[c];nav.scrollTo({left:b.offsetLeft-innerWidth/2+b.offsetWidth/2,behavior:'smooth'});paint()}
+M.forEach(function(m,i){var b=document.createElement('button');b.textContent=m[0];b.onclick=function(){auto=0;course(i)};nav.appendChild(b)});
+function show(j){open=mod(j);big.src=get(c,open)||'';big.alt=M[c][0]+' photo '+(open+1);full.className='on'}
+document.getElementById('x').onclick=function(){full.className='';a=-open*STEP;open=-1;paint()};
+st.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];moved=0;v=0;t=null;auto=0;st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down[0];moved+=Math.abs(dx);down=[e.clientX,e.clientY];v=dx*.18;a+=v;paint()});
+st.addEventListener('pointerup',function(e){if(!down)return;down=null;if(moved<8){var off=e.clientX-innerWidth/2,mid=Math.round(-a/STEP);if(Math.abs(off)<cw*.6)show(mid);else t=-(mid+(off>0?1:-1))*STEP;v=0}});
+st.addEventListener('pointercancel',function(){down=null});
+addEventListener('wheel',function(e){auto=0;t=null;v-=(e.deltaY+e.deltaX)*.01},{passive:true});
+var fx=null;full.addEventListener('pointerdown',function(e){fx=e.clientX});full.addEventListener('pointerup',function(e){if(fx===null||e.target.id=='x')return;var d=e.clientX-fx;fx=null;show(open+(d>30?-1:d<-30?1:e.clientX>innerWidth/2?1:-1))});
+addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(e.key=='Escape'&&open>=0)document.getElementById('x').onclick();else if(d){auto=0;if(open>=0)show(open+d);else t=-(Math.round(-a/STEP)+d)*STEP}});
+(function f(){if(open<0&&!down){if(t!==null){a+=(t-a)*.15;if(Math.abs(t-a)<.1){a=t;t=null}paint()}else if(Math.abs(v)>.05){a+=v;v*=.94;if(Math.abs(v)<=.05)t=Math.round(a/STEP)*STEP;paint()}else if(auto&&!still){a-=.12;paint()}}requestAnimationFrame(f)})();
+addEventListener('resize',function(){size();paint()});size();course(Math.max(0,M.findIndex(function(m){return m[0]=='Muirfield'})));
+</script></body></html>

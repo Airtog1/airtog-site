@@ -1,0 +1,58 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Walk through a 3D gallery of AirTog drone films from golf courses."><link rel="canonical" href="https://airtog.co.uk/gallery/"><link rel="icon" href="/favicon.svg"><title>AirTog clubhouse gallery</title><style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#070c08;color:#f7f6ef;font-family:Arial,sans-serif}
+#v{position:fixed;inset:0;perspective:600px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.p{position:absolute;left:50%;top:50%;transform-style:preserve-3d}.p>div{position:absolute}
+.sc{background:#000;border:7px solid #d9c9a3;box-shadow:0 0 45px #f7e7b833,0 25px 50px #000c}
+.sc img,.sc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sc b{position:absolute;left:-7px;right:-7px;top:100%;margin-top:16px;text-align:center;font:400 19px Georgia,serif}
+header{position:fixed;z-index:5;left:0;right:0;top:0;padding:16px 8px 40px;text-align:center;pointer-events:none;background:linear-gradient(#070c08,transparent)}
+header small{display:block;letter-spacing:.3em;font-size:10px;color:#e56f2d;margin-bottom:5px}header h1{font:400 26px Georgia,serif}
+footer{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:40px 10px calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;align-items:center;background:linear-gradient(transparent,#070c08 70%)}
+button{font:700 13px Arial;color:#f7f6ef;background:#000b;border:1px solid #fff6;border-radius:30px;padding:12px 15px;min-width:44px}#w{background:#e56f2d;border-color:#e56f2d}
+#n{position:fixed;z-index:5;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.14em;opacity:.75;pointer-events:none}
+#f{position:fixed;inset:0;z-index:9;background:#000;display:none}#f.on{display:block}#f video,#f img{width:100%;height:100%;object-fit:contain}
+#f button{position:absolute;right:14px;top:14px}
+</style></head><body><a href="/" style="position:fixed;z-index:7;left:12px;top:12px;color:#f7f6ef;font:700 12px Arial;text-decoration:none;background:#000b;border:1px solid #fff6;border-radius:30px;padding:9px 12px">&#8249; AirTog</a>
+<div id="v"><div class="p" id="room"></div><div class="p" id="art"></div></div>
+<header><small>AIRTOG</small><h1>The clubhouse gallery</h1></header><div id="n"></div>
+<footer><button id="b" aria-label="Previous course">&#8249;</button><button id="w">Watch full screen</button><button id="t">Pause walk</button><button id="x" aria-label="Next course">&#8250;</button></footer>
+<div id="f"><button>Close</button></div>
+<script>
+var C=[['muirfield','Muirfield'],['standrews','St Andrews Old Course'],['ballybunion','Ballybunion'],['lofoten','Lofoten Links'],['cinque','Royal Cinque Ports'],['swinley','Swinley Forest'],['northberwick','North Berwick'],['rsg',"Royal St George's"],['ballyliffin','Ballyliffin'],['enodoc','St Enodoc'],['portmarnock','Portmarnock'],['kingsbarns','Kingsbarns',1],['ganton','Ganton'],['perranporth','Perranporth'],['camberley','Camberley Heath'],['portstewart','Portstewart'],['depan','De Pan'],['sheringham','Sheringham']];
+var $=function(i){return document.getElementById(i)},room=$('room'),art=$('art'),S=[],W,H,SW,SH,GAP=330,START=230,N=C.length,END=(N-1)*GAP,pos=0,cam=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,moved=0,target=null,full=false,walls=[];
+function el(par,w,h,t,css){var d=document.createElement('div');d.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(-w/2)+'px;top:'+(-h/2)+'px;transform:'+t+';'+(css||'');par.appendChild(d);return d}
+function build(){room.innerHTML='';art.innerHTML='';S=[];var n=innerWidth<innerHeight;SH=Math.round(Math.min(innerHeight*.56,n?460:520));SW=Math.round(SH*9/16);W=n?Math.round(innerWidth*.56):Math.min(520,innerWidth*.36);H=Math.round(SH/2+90);
+var L=2600,Z=-L/2+300;
+walls=[el(room,W*2,L,'translate3d(0,'+H+'px,'+Z+'px) rotateX(90deg)','background:repeating-linear-gradient(#0000 0 108px,#f7f6ef1c 108px 110px),linear-gradient(90deg,#120d08,#3a2a19,#120d08)'),
+el(room,L,H*2+200,'translate3d('+(-W)+'px,-100px,'+Z+'px) rotateY(90deg)','background:repeating-linear-gradient(90deg,#0000 0 162px,#d9c9a322 162px 165px),linear-gradient(#0a100b,#1f2e23 55%,#101811)'),
+el(room,L,H*2+200,'translate3d('+W+'px,-100px,'+Z+'px) rotateY(-90deg)','background:repeating-linear-gradient(90deg,#0000 0 162px,#d9c9a322 162px 165px),linear-gradient(#0a100b,#1f2e23 55%,#101811)')];
+C.forEach(function(c,i){var s=i%2?1:-1,d=el(art,SW,SH,'none');d.className='sc';d.innerHTML='<img src="'+c[0]+'.jpg" alt="'+c[1].replace(/"/g,'')+'"><b>'+c[1]+'</b>';S.push({d:d,s:s,v:null,c:c});d.dataset.i=i})}
+function cur(){return Math.max(0,Math.min(N-1,Math.round(cam/GAP)))}
+function live(o,on){if(o.c[2])return;if(on&&!o.v){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.poster=o.c[0]+'.jpg';v.src=o.c[0]+'.mp4';o.d.insertBefore(v,o.d.querySelector('b'));o.v=v;var p=v.play();if(p)p.catch(function(){})}
+else if(!on&&o.v){o.v.pause();o.v.removeAttribute('src');o.v.load();o.v.remove();o.v=null}}
+function at(){return target!==null?Math.round(target/GAP):cur()}
+function go(i){target=Math.max(0,Math.min(N-1,i))*GAP;auto=false;label()}
+function label(){$('t').textContent=auto?'Pause walk':'Walk'}
+var last=0,shown=-1;
+function frame(ts){var dt=Math.min(50,ts-last)||16;last=ts;
+if(auto&&!drag&&!full){pos+=dt*.06;if(pos>END){pos=0;cam=0}}
+if(target!==null){pos+=(target-pos)*.12;if(Math.abs(target-pos)<1){pos=target;target=null}}
+cam+=(pos-cam)*.18;var k=cur();
+walls[0].style.backgroundPosition='0 '+(cam%110)+'px,0 0';walls[1].style.backgroundPosition=(-cam%165)+'px 0,0 0';walls[2].style.backgroundPosition=(cam%165)+'px 0,0 0';
+S.forEach(function(o,i){var z=cam-START-i*GAP,vis=z<60&&z>-1900;o.d.style.visibility=vis?'visible':'hidden';
+if(vis){o.d.style.transform='translate3d('+o.s*(W-SW*(innerWidth<innerHeight?.45:.3))+'px,0,'+z+'px) rotateY('+(-o.s*42)+'deg)';o.d.style.opacity=z>0?Math.max(0,1-z/60):Math.max(.15,1+z/2000)}
+live(o,!full&&i>=k-1&&i<=k+2)});
+if(k!==shown){shown=k;$('n').textContent=C[k][1].toUpperCase()+' \u00b7 '+(k+1)+' OF '+N;$('w').textContent=C[k][2]?'View full screen':'Watch full screen'}
+requestAnimationFrame(frame)}
+function open(i){var c=C[i],f=$('f');full=true;var m=document.createElement(c[2]?'img':'video');m.src=c[0]+(c[2]?'.jpg':'.mp4');if(!c[2]){m.muted=true;m.loop=true;m.autoplay=true;m.playsInline=true;m.setAttribute('playsinline','')}f.appendChild(m);f.className='on';if(!c[2]){var p=m.play();if(p)p.catch(function(){m.controls=true})}}
+$('f').querySelector('button').onclick=function(){var m=$('f').querySelector('video,img');if(m)m.remove();$('f').className='';full=false};
+$('w').onclick=function(){open(cur())};$('b').onclick=function(){go(at()-1)};$('x').onclick=function(){go(at()+1)};$('t').onclick=function(){auto=!auto;target=null;label()};
+var v=$('v');
+v.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];moved=0;var s=e.target.closest&&e.target.closest('.sc');drag.hit=s?+s.dataset.i:null;target=null;try{v.setPointerCapture(e.pointerId)}catch(x){}});
+v.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);drag[0]=e.clientX;drag[1]=e.clientY;if(moved>8){auto=false;label();pos=Math.max(0,Math.min(END,pos-(dy+dx)*2.2))}});
+v.addEventListener('pointerup',function(){if(drag&&moved<=8&&drag.hit!==null)open(drag.hit);drag=null;S.forEach(function(o){if(o.v&&o.v.paused)o.v.play().catch(function(){})})});
+v.addEventListener('pointercancel',function(){drag=null});
+addEventListener('wheel',function(e){auto=false;target=null;label();pos=Math.max(0,Math.min(END,pos+e.deltaY))},{passive:true});
+addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key=='ArrowUp')go(at()+1);if(e.key=='ArrowLeft'||e.key=='ArrowDown')go(at()-1);if(e.key=='Escape'&&full)$('f').querySelector('button').click()});
+addEventListener('resize',function(){if(!full)build()});build();label();requestAnimationFrame(frame);
+</script></body></html>
