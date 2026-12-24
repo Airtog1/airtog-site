@@ -10,7 +10,8 @@ button{font:700 13px Arial;color:#f7f6ef;background:#000b;border:1px solid #fff5
 #hint{position:fixed;z-index:5;left:0;right:0;bottom:80px;text-align:center;font-size:13px;opacity:.65;pointer-events:none}
 #full{position:fixed;z-index:10;inset:0;background:#000f;display:none;touch-action:none}#full.on{display:block}#full img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 #x{position:absolute;right:14px;top:14px}
-</style></head><body><a href="/" style="position:fixed;z-index:7;left:12px;top:12px;color:#f7f6ef;font:700 12px Arial;text-decoration:none;background:#000b;border:1px solid #fff6;border-radius:30px;padding:9px 12px">&#8249; AirTog</a><div id="st"><div id="ring"></div></div><header><b>AIRTOG</b><h1></h1><div id="n"></div></header>
+.embed body>a{display:none}.embed #st{touch-action:pan-y}
+</style></head><body><a href="/" style="position:fixed;z-index:7;left:12px;top:12px;color:#f7f6ef;font:700 12px Arial;text-decoration:none;background:#000b;border:1px solid #fff6;border-radius:30px;padding:9px 12px">&#8249; AirTog</a><script>var EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.documentElement.className="embed"</script><div id="st"><div id="ring"></div></div><header><b>AIRTOG</b><h1></h1><div id="n"></div></header>
 <div id="hint">Swipe to spin &middot; tap a photo to open it</div><nav></nav><div id="full"><img alt=""><button id="x">Close</button></div>
 <script>
 var M=[["Ballybunion", 40], ["Ballyliffin", 76], ["Camberley Heath", 16], ["De Pan", 96], ["Ganton", 72], ["Kingsbarns", 11], ["Lofoten Links", 87], ["Muirfield", 146], ["North Berwick", 132], ["Perranporth", 70], ["Portmarnock", 136], ["Portstewart", 27], ["Royal Cinque Ports", 92], ["Royal St George's", 44], ["Sheringham", 87], ["St Andrews Old Course", 50], ["St Enodoc", 72], ["Swinley Forest", 121]],F={},asked={},STEP=30,K=4;
@@ -35,7 +36,7 @@ st.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];moved=0
 st.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down[0];moved+=Math.abs(dx);down=[e.clientX,e.clientY];v=dx*.18;a+=v;paint()});
 st.addEventListener('pointerup',function(e){if(!down)return;down=null;if(moved<8){var off=e.clientX-innerWidth/2,mid=Math.round(-a/STEP);if(Math.abs(off)<cw*.6)show(mid);else t=-(mid+(off>0?1:-1))*STEP;v=0}});
 st.addEventListener('pointercancel',function(){down=null});
-addEventListener('wheel',function(e){auto=0;t=null;v-=(e.deltaY+e.deltaX)*.01},{passive:true});
+addEventListener('wheel',function(e){if(EMBED)return;auto=0;t=null;v-=(e.deltaY+e.deltaX)*.01},{passive:true});
 var fx=null;full.addEventListener('pointerdown',function(e){fx=e.clientX});full.addEventListener('pointerup',function(e){if(fx===null||e.target.id=='x')return;var d=e.clientX-fx;fx=null;show(open+(d>30?-1:d<-30?1:e.clientX>innerWidth/2?1:-1))});
 addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(e.key=='Escape'&&open>=0)document.getElementById('x').onclick();else if(d){auto=0;if(open>=0)show(open+d);else t=-(Math.round(-a/STEP)+d)*STEP}});
 (function f(){if(open<0&&!down){if(t!==null){a+=(t-a)*.15;if(Math.abs(t-a)<.1){a=t;t=null}paint()}else if(Math.abs(v)>.05){a+=v;v*=.94;if(Math.abs(v)<=.05)t=Math.round(a/STEP)*STEP;paint()}else if(auto&&!still){a-=.12;paint()}}requestAnimationFrame(f)})();
