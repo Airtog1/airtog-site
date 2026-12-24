@@ -37,3 +37,5 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #photos>a{letter-spacing:.24em}
 .work-meta strong{line-height:1.08}.approach-content h2{line-height:1}
 .wordmark{display:block}.wordmark img{display:block;height:46px;width:auto}footer .wordmark img{height:112px}@media (width<=760px){.wordmark img{height:36px}footer .wordmark img{height:104px}}
+.hero-eyebrow{display:block!important;font-size:clamp(1rem,5vw,1.25rem)!important;letter-spacing:.16em!important;line-height:1.55!important;text-wrap:balance}.hero-eyebrow::before{display:block!important;margin:0 0 14px!important}.hero-eyebrow span{display:block!important;margin:8px 0 0!important;padding:0!important;border:0!important;text-indent:0!important;font-size:.85em;color:#fffc!important;opacity:1!important}
+@media (width<=350px){.wordmark img{height:28px}.header-cta{letter-spacing:.08em!important}}
