@@ -1,0 +1,38 @@
+/* Premium refresh, Dec 2026. Delete this file and its <link> to roll back. */
+@font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+:root{--brass:#b8975f;--brass-ink:#7d6030;--deep:#0f1a14;--serif:"Cormorant",Georgia,"Times New Roman",serif}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.hero h1,.statement h2,.work-section h2,.services-intro h2,.approach-content h2,.films-section h2,.about-copy h2,.contact-section h2,.campaigns-heading h2,.prints-copy h2,.approach-image-wrap h2,.approach-image-wrap p,
+.work-meta strong,.service-item h3,.campaign-copy strong,.film-copy strong,.approach-steps h3,.about-badge strong,.hero-proof strong,.contact-email{font-family:var(--serif);letter-spacing:-.012em}
+.work-meta strong,.service-item h3,.campaign-copy strong,.film-copy strong,.approach-steps h3{font-weight:500}
+.hero h1{font-weight:500;line-height:.92}
+.statement h2,.work-section h2,.services-intro h2,.campaigns-heading h2,.films-section h2,.about-copy h2,.contact-section h2{line-height:1}
+.hero h1 em,.statement h2 em,.contact-section h2 em{color:var(--brass);font-style:italic}
+.statement h2 em{color:var(--brass-ink)}
+.section-kicker>span:first-child,.service-number,.campaign-number{color:var(--brass-ink)}
+.approach-content .section-kicker>span:first-child{color:var(--brass)}
+.section-kicker,.eyebrow{letter-spacing:.24em}
+.button,.header-cta,.contact-actions .button--commission{border-radius:0;font-weight:700;letter-spacing:.18em}
+.button--light:hover{background:var(--brass);color:var(--deep)}
+/* discipline strip: quiet dark band instead of solid orange */
+.disciplines{background:var(--deep);color:#e9e2d0;border-block:1px solid #b8975f55;font-family:var(--serif);font-style:italic}
+.disciplines *{color:inherit;font-family:inherit;font-weight:400}
+.disciplines i,.disciplines b{color:var(--brass)}
+.about-badge{background:var(--deep);color:#e9e2d0;border:1px solid var(--brass);box-shadow:0 12px 40px #0004}
+/* contact: deep green with brass detail */
+.contact-section{background:var(--deep);color:#f4efe2}
+.contact-section .eyebrow,.contact-actions p,.enquiry-guide,.enquiry-guide-title{color:#c9c6b8}
+.enquiry-guide li{border-top-color:#b8975f3d}
+.contact-actions a,.contact-email{color:#f4efe2;border-color:#b8975f99}
+.contact-section h2 em{color:var(--brass)}
+.contact-actions .button--commission{background:var(--brass);color:var(--deep)}
+.contact-actions .button--commission:hover{background:#d0b27a}
+.contact-actions .button--commission:focus-visible{outline-color:var(--brass)}
+.work-card img,.film-card img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.work-card:hover img,.film-card:hover img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.work-card img,.film-card img{transition:none}}
+#photos>a{letter-spacing:.24em}
+.work-meta strong{line-height:1.08}.approach-content h2{line-height:1}
