@@ -1,7 +1,9 @@
-/* Brass outline buttons that fill on hover or tap. Delete this file and its <link> to roll back. */
-a.button,a.header-cta,a.button--commission{border:1px solid #b8975f!important;border-radius:0!important;background:linear-gradient(#b8975f,#b8975f) left/0 100% no-repeat transparent!important;color:#fff!important;transition:background-size .4s,color .3s!important}
-a.button--dark{color:#0f1a14!important}
-a.button:hover,a.button:active,a.button:focus-visible,a.header-cta:hover,a.header-cta:active,a.header-cta:focus-visible,a.button--commission:hover,a.button--commission:active,a.button--commission:focus-visible{background-size:100% 100%!important;color:#0f1a14!important}
-@media (prefers-reduced-motion:reduce){a.button,a.header-cta,a.button--commission{transition:none!important}}
-a.button.button--dark{border-color:#0f1a14!important;background-image:linear-gradient(#0f1a14,#0f1a14)!important}
-a.button.button--dark:hover,a.button.button--dark:active,a.button.button--dark:focus-visible{color:#f8f5ec!important}
+/* Cut-corner buttons. Delete this file and its <link> to roll back. */
+a.button,a.header-cta,a.button--commission,.hero-actions a.text-link{--c:16px;border:0!important;border-radius:0!important;background:#d9b977!important;color:#141a10!important;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));transition:filter .25s,transform .15s!important}
+a.header-cta{--c:11px}
+a.button.button--dark{background:#0f1a14!important;color:#f8f5ec!important}
+.hero-actions a.text-link{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:56px;padding:0 26px!important;background:rgba(248,245,236,.92)!important}
+a.button:hover,a.header-cta:hover,a.button--commission:hover,.hero-actions a.text-link:hover{filter:brightness(1.12)}
+a.button:active,a.header-cta:active,a.button--commission:active,.hero-actions a.text-link:active{transform:scale(.97)}
+a.button:focus-visible,a.header-cta:focus-visible,a.button--commission:focus-visible,.hero-actions a.text-link:focus-visible{outline:none!important;box-shadow:inset 0 0 0 3px #e8702d}
+@media (width<=760px){.hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px}.hero-actions a.button,.hero-actions a.text-link{width:100%;justify-content:space-between;margin:0}}
