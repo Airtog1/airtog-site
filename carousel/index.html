@@ -14,13 +14,13 @@ button{font:700 13px Arial;color:#f7f6ef;background:#000b;border:1px solid #fff5
 </style></head><body><a href="/" style="position:fixed;z-index:7;left:12px;top:12px;color:#f7f6ef;font:700 12px Arial;text-decoration:none;background:#000b;border:1px solid #fff6;border-radius:30px;padding:9px 12px">&#8249; AirTog</a><script>var EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.documentElement.className="embed"</script><div id="st"><div id="ring"></div></div><header><b>AIRTOG</b><h1></h1><div id="n"></div></header>
 <div id="hint">Swipe to spin &middot; tap a photo to open it</div><nav></nav><div id="full"><img alt=""><button id="x">Close</button></div>
 <script>
-var M=[["Ballybunion", 40], ["Ballyliffin", 76], ["Camberley Heath", 16], ["De Pan", 96], ["Ganton", 72], ["Kingsbarns", 11], ["Lofoten Links", 87], ["Muirfield", 146], ["North Berwick", 132], ["Perranporth", 70], ["Portmarnock", 136], ["Portstewart", 27], ["Royal Cinque Ports", 92], ["Royal St George's", 44], ["Sheringham", 87], ["St Andrews Old Course", 50], ["St Enodoc", 72], ["Swinley Forest", 121]],F={},asked={},STEP=30,K=4;
+var M=[["Ballybunion", 10], ["Camberley Heath", 7], ["De Pan", 12], ["Ganton", 12], ["Kingsbarns", 4], ["Lofoten Links", 10], ["Muirfield", 13], ["North Berwick", 7], ["Perranporth", 10], ["Portmarnock", 10], ["Portstewart", 8], ["Royal Cinque Ports", 9], ["Royal St George's", 8], ["St Andrews Old Course", 7], ["St Enodoc", 11], ["Swinley Forest", 9]],F={},asked={},STEP=30,K=4;
 var ring=document.getElementById('ring'),st=document.getElementById('st'),nav=document.querySelector('nav'),full=document.getElementById('full'),big=full.querySelector('img');
 var c=0,a=0,v=0,t=null,down=null,moved=0,cw,ch,rad,cards=[],open=-1,auto=1,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pad(i){return (i<10?'0':'')+i}
 function mod(i){var n=M[c][1];return ((i%n)+n)%n}
 function get(ci,j){var k='c'+pad(ci)+'-'+Math.floor(j/24);if(F[k])return 'data:image/webp;base64,'+F[k][j%24];
-if(!asked[k]){asked[k]=1;var s=document.createElement('script');s.src=k+'.js';s.onload=paint;s.onerror=function(){asked[k]=0;s.remove()};document.body.appendChild(s)}return ''}
+if(!asked[k]){asked[k]=1;var s=document.createElement('script');s.src=k+'.js?g=1';s.onload=paint;s.onerror=function(){asked[k]=0;s.remove()};document.body.appendChild(s)}return ''}
 function size(){var p=innerWidth<innerHeight;cw=p?Math.round(innerWidth*.72):Math.min(560,Math.round(innerWidth*.4));ch=Math.round(cw*(p?.82:.68));rad=Math.round(cw/2/Math.tan(STEP*Math.PI/360))+24;
 cards.forEach(function(d){d.style.width=cw+'px';d.style.height=ch+'px';d.style.left=-cw/2+'px';d.style.top=-ch/2+'px';d.j=null})}
 for(var i=0;i<2*K+1;i++){var d=document.createElement('div');d.className='cd';d.innerHTML='<img alt="">';ring.appendChild(d);cards.push(d)}
