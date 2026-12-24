@@ -17,6 +17,7 @@ button{font:700 13px Arial;color:#f7f6ef;background:#000b;border:1px solid #fff5
 @font-face{font-family:"Cormorant";src:url(/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 h1{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:clamp(34px,8vw,60px)}header b{color:#b8975f;letter-spacing:.42em}button{border-radius:0;background:transparent;border-color:#b8975f66;letter-spacing:.06em}button.on{background:#b8975f;border-color:#b8975f;color:#0f1a14}.cd{border-radius:3px}
 header b{font-size:28px}h1{font-size:clamp(58px,18.5vw,112px);line-height:.98}#n{font-size:22px}@media (max-width:350px){h1{font-size:50px}#n{font-size:18px}}
+@media (max-width:760px){#hint{bottom:72px}nav{padding-bottom:12px}}
 </style></head><body><a href="/" style="position:fixed;z-index:7;left:12px;top:12px;color:#f7f6ef;font:700 12px Arial;text-decoration:none;background:#000b;border:1px solid #fff6;border-radius:30px;padding:9px 12px">&#8249; AirTog</a><script>var EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.documentElement.className="embed"</script><div id="st"><div id="ring"></div></div><header><b>AIRTOG</b><h1></h1><div id="n"></div></header>
 <div id="hint">Swipe to spin &middot; tap a photo to open it</div><nav></nav><div id="full"><img alt=""><button id="x">Close</button></div>
 <script>
@@ -48,4 +49,4 @@ addEventListener('keydown',function(e){var d=e.key=='ArrowRight'?1:e.key=='Arrow
 (function f(){if(open<0&&!down){if(t!==null){a+=(t-a)*.15;if(Math.abs(t-a)<.1){a=t;t=null}paint()}else if(Math.abs(v)>.05){a+=v;v*=.94;if(Math.abs(v)<=.05)t=Math.round(a/STEP)*STEP;paint()}else if(auto&&go&&!still){a-=.12;paint()}}requestAnimationFrame(f)})();
 new IntersectionObserver(function(x){clearTimeout(seen);if(x[0].intersectionRatio>=.6)seen=setTimeout(function(){go=1},4000);else go=0},{threshold:[0,.6]}).observe(st);
 addEventListener('resize',function(){size();paint()});size();course(Math.max(0,M.findIndex(function(m){return m[0]=='Muirfield'})));
-</script></body></html>
+</script><script>(function(){var r=document.getElementById("ring"),h=document.querySelector("header"),t=document.getElementById("hint");function f(){if(!t||innerWidth>760){r.style.top="";return}var a=h.getBoundingClientRect().bottom,b=t.getBoundingClientRect().top;r.style.top=Math.round((a+b)/2)+"px"}new MutationObserver(f).observe(h,{childList:true,subtree:true,characterData:true});addEventListener("resize",f);if(document.fonts)document.fonts.ready.then(f);f()})()</script></body></html>
