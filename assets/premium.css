@@ -62,3 +62,20 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .about-section.section-shell{row-gap:30px!important;gap:30px!important;padding-bottom:24px!important}.kit-list{margin-top:14px!important}
 }
 @media (width<=760px){.about-photo{height:auto!important;min-height:0!important;aspect-ratio:auto!important}.about-photo img{position:static!important;display:block;width:100%;height:250px!important;object-fit:cover}.about-badge{width:104px!important;height:104px!important;right:10px!important;bottom:10px!important;top:auto!important;font-size:.8em}.films-section .section-heading-row{margin-bottom:18px!important}}
+/* Phone: aligned service text, matched about text, smaller gaps */
+@media (width<=760px){
+.service-item{display:block!important;min-height:0!important;padding:22px 0!important}
+.service-item .service-number{display:block;margin-bottom:10px}
+.service-item h3{margin:0 0 10px!important}
+.service-item .service-link{margin-top:14px!important}
+.service-item .service-detail{margin-top:8px}
+.about-copy p,.about-copy .about-lead{font-size:1rem!important;line-height:1.65!important}
+.about-copy .about-lead{margin:20px 0 14px!important}
+.statement-grid{padding-top:20px!important}
+.services-intro h2,.work-section h2,.films-section h2,.about-copy h2{padding-top:18px!important}
+.campaigns-heading{padding-top:18px!important}
+.approach-content h2{padding-top:20px!important}
+.services-section{gap:28px!important}
+.services-intro .button--dark{margin-top:22px!important}
+#photos iframe{height:510px!important}
+}
