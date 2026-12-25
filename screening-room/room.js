@@ -1,3 +1,4 @@
+if(!window.airtogNoGL){
 const $=id=>document.getElementById(id), cv=$("c"), T=THREE;
 const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
@@ -172,3 +173,4 @@ function frame(ts){const k=Math.min(1,Math.max(0,(ts-t0)/dur)),e=k<.5?4*k*k*k:1-
  heroes.forEach((h,i)=>{const v=V(h.x,2.45+(i===1?.5:0),-4.2).project(cam),b=tags[i];b.style.left=(v.x+1)*innerWidth/2+"px";b.style.top=(1-v.y)*innerHeight/2+"px"});
  R.render(S,cam)}
 R.setAnimationLoop(frame);
+}
