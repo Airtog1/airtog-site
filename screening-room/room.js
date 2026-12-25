@@ -130,7 +130,7 @@ function paint(now){if(phase==="camps")return card(now);if(now-since>12000&&phas
  if(phase==="offer"){sg.fillStyle="#0e0907ee";sg.fillRect(0,0,1280,720);sg.textAlign="left";
   sg.fillStyle="#ffc247";sg.font="800 96px system-ui,sans-serif";sg.fillText(t.n,70,125);
   sg.fillStyle="#d9c7a8";sg.font="38px system-ui,sans-serif";sg.fillText(t.d,72,185);sg.font="46px system-ui,sans-serif";
-  t.i.forEach((x,i)=>{sg.globalAlpha=Math.min(1,Math.max(0,(el-500-i*600)/500));const y=270+i*66;sg.fillStyle="#ffc247";sg.fillRect(74,y-22,14,14);sg.fillStyle="#fff";sg.fillText(x,114,y,1096)});sg.globalAlpha=1;
+  t.i.forEach((x,i)=>{sg.globalAlpha=Math.min(1,Math.max(0,el/250));const y=270+i*66;sg.fillStyle="#ffc247";sg.fillRect(74,y-22,14,14);sg.fillStyle="#fff";sg.fillText(x,114,y,1096)});sg.globalAlpha=1;
   sg.fillStyle="#ffc247";sg.font="700 30px system-ui,sans-serif";sg.fillText("FULLY INCLUSIVE: flights from Malta, accommodation and local transport",72,678,1140);
   sg.fillStyle="#ffc247";sg.fillRect(0,708,1280*el/INTRO,12)}
  else{const intro=phase==="work"&&el<WORK;if(intro){sg.fillStyle="#000a";sg.fillRect(0,0,1280,720);sg.textAlign="center";sg.fillStyle="#fff";sg.font="800 110px system-ui,sans-serif";sg.fillText("MY WORK",640,330);sg.font="46px system-ui,sans-serif";sg.fillStyle="#ffc247";sg.fillText("400 million views",640,430);sg.fillStyle="#fff";sg.fillText("Used by the BBC, Sky Sports and Today's Golfer",640,500)}
@@ -158,7 +158,7 @@ let now={p:V(-7,8.8,9),t:V(1,0,-3),h:70},from,to,t0,dur,yaw=0,pitch=0,lift=0;
 function fly(dest,ms){from={p:now.p.clone(),t:now.t.clone(),h:now.h};to=dest;t0=performance.now();dur=calm?1:ms}
 const marks=()=>{$("camps").hidden=phase!=="camps";[...$("tiers").children].forEach((b,i)=>b.setAttribute("aria-pressed",sel===i));$("work").hidden=phase!=="offer";$("again").hidden=phase!=="work"};
 function choose(k){sel=k;yaw=pitch=0;phase="offer";const t=TIERS[k];
- heroes.forEach((h,i)=>h.mat.emissiveIntensity=i===k?.5:.06);fly(front(),2000);began=performance.now()+(calm?0:1500);
+ heroes.forEach((h,i)=>h.mat.emissiveIntensity=i===k?.5:.06);fly(front(),600);began=performance.now();
  $("where").textContent=t.n+" package";$("said").textContent=t.n+": "+t.i.join(". ");
  $("enq").href="mailto:james@airtog.co.uk?subject="+encodeURIComponent("AirTog enquiry: "+t.n);$("info").hidden=false;$("tags").hidden=true;$("hint").textContent="james@airtog.co.uk · +356 7906 8479";play(ci);marks()}
 function campaigns(){sel=3;yaw=pitch=0;phase="camps";heroes.forEach(h=>h.mat.emissiveIntensity=.12);fly(front(),2000);showCamp(0);
