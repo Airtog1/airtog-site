@@ -174,7 +174,7 @@ cv.onpointermove=e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down
 cv.onpointerup=e=>{if(down&&down.m<8&&sel===null){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const h=ray.intersectObjects(heroes.map(h=>h.g),true).find(h=>h.object.userData.k!==undefined);if(h)choose(h.object.userData.k)}down=null};
 addEventListener("resize",()=>{R.setSize(innerWidth,innerHeight,false);fly(sel===null?home():front(),1)});
 R.setSize(innerWidth,innerHeight,false);fly(front(),1);play(KEYS.indexOf("rsg"));
-function frame(ts){const k=Math.min(1,Math.max(0,(ts-t0)/dur)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+let drawn=0;function frame(ts){if(window.flyBusy&&drawn>5)return;drawn++;const k=Math.min(1,Math.max(0,(ts-t0)/dur)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  now.p.lerpVectors(from.p,to.p,e);now.t.lerpVectors(from.t,to.t,e);now.h=from.h+(to.h-from.h)*e;
  const a=innerWidth/innerHeight;cam.aspect=a;cam.fov=Math.min(92,2*Math.atan(Math.tan(now.h*Math.PI/360)/a)*180/Math.PI);
  const want=document.querySelector(".bar").offsetHeight*.45;lift+=(want-lift)*.08;cam.setViewOffset(innerWidth,innerHeight,0,lift,innerWidth,innerHeight);
@@ -183,7 +183,7 @@ function frame(ts){const k=Math.min(1,Math.max(0,(ts-t0)/dur)),e=k<.5?4*k*k*k:1-
  cam.lookAt(d.setFromSpherical(sph).add(now.p));cam.updateMatrixWorld();paint(ts);
  heroes.forEach((h,i)=>{const v=V(h.x,2.45+(i===1?.5:0),-4.2).project(cam),b=tags[i];b.style.left=(v.x+1)*innerWidth/2+"px";b.style.top=(1-v.y)*innerHeight/2+"px"});
  R.render(S,cam)}
-let arrive=0;window.enterRoom=ms=>{arrive=performance.now();fly(front(),1);now={p:front().p,t:front().t,h:front().h};fly(home(),ms);play(KEYS.indexOf("rsg"))};
-window.holdRoom=()=>{arrive=0;fly(front(),1)};
+let arrive=0;window.quietRoom=()=>{window.flyBusy=true;vid.pause()};window.enterRoom=ms=>{window.flyBusy=false;arrive=performance.now();fly(front(),1);now={p:front().p,t:front().t,h:front().h};fly(home(),ms);play(KEYS.indexOf("rsg"))};
+window.holdRoom=()=>{window.flyBusy=false;arrive=0;fly(front(),1)};
 R.setAnimationLoop(frame);
 }
