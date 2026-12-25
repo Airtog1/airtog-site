@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf Course Photography and Film Packages | AirTog Screening Room</title>
+<meta name="description" content="Choose a seat in the AirTog 3D screening room to see golf course photography, film and campaign packages, with films and campaigns from leading clubs.">
+<link rel="canonical" href="https://airtog.co.uk/screening-room/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0605;color:#f6f0e6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;padding:12px 16px 30px;background:linear-gradient(#000c,transparent);pointer-events:none;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#d9c7a8}
+.top b{display:block;font-size:19px;color:#fff;margin-bottom:2px}
+.bar{position:fixed;left:8px;right:8px;bottom:8px;max-width:560px;margin:auto;background:#140d0be8;border:1px solid #5a4330;border-radius:18px;padding:12px;backdrop-filter:blur(10px)}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+button,a.btn{font:600 13px system-ui,sans-serif;padding:9px 13px;border-radius:999px;border:1px solid #c99a4a;background:none;color:#f6f0e6;text-decoration:none;cursor:pointer}
+button[aria-pressed=true],a.btn.go{background:#ffc247;color:#1a0f05;border-color:#ffc247}
+.info{margin-bottom:10px}.info h2{margin:0;font-size:17px;color:#ffc247}.info small{color:#bfae96}
+.info ul{margin:6px 0 8px;padding-left:18px;font-size:13px;line-height:1.55}
+.hint{text-align:center;font-size:12px;color:#bfae96;margin-top:8px}
+[hidden]{display:none!important}
+#tags button{position:fixed;transform:translate(-50%,-100%);background:#140d0be8;font-size:12px;padding:7px 10px}
+.sr{position:absolute;left:-999px}
+.top img{display:block;height:34px;margin-bottom:6px}
+</style></head><body>
+<canvas id="c" aria-label="3D screening room. Use the tier buttons to take a seat."></canvas>
+<div class="top"><a href="/" style="pointer-events:auto;display:block;width:max-content" aria-label="AirTog home"><img src="../images/airtog-logo-light.png" alt="AirTog"></a><span id="where">Choose your seat</span></div>
+<div id="tags"></div>
+<div class="bar">
+<div class="info" id="info" hidden><div class="row"><a class="btn go" id="enq">Enquire</a><button id="work" type="button">Skip to my work</button><button id="again" type="button">Package details</button><button id="back" type="button">Back to the seats</button></div><div class="row" id="camps" hidden style="margin-top:6px"><button id="prev" type="button" aria-label="Previous campaign">‹</button><a class="btn go" id="open" target="_blank" rel="noopener noreferrer">View on Instagram</a><button id="next" type="button" aria-label="Next campaign">›</button></div></div>
+<div class="row" id="tiers"></div>
+<div class="hint" id="hint">Tap a seat to see the package.</div>
+</div>
+<p id="said" aria-live="polite" class="sr"></p>
+<script src="three.min.js"></script>
+<script src="room.js"></script>
+<noscript><p style="position:fixed;top:40%;left:16px;right:16px;text-align:center">Please enable JavaScript, or <a style="color:#ffc247" href="/">visit airtog.co.uk</a>.</p></noscript>
+</body></html>
