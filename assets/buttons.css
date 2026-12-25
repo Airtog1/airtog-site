@@ -7,3 +7,5 @@ a.button:hover,a.header-cta:hover,a.button--commission:hover,.hero-actions a.tex
 a.button:active,a.header-cta:active,a.button--commission:active,.hero-actions a.text-link:active{transform:scale(.97)}
 a.button:focus-visible,a.header-cta:focus-visible,a.button--commission:focus-visible,.hero-actions a.text-link:focus-visible{outline:none!important;box-shadow:inset 0 0 0 3px #e8702d}
 @media (width<=760px){.hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px}.hero-actions a.button,.hero-actions a.text-link{width:100%;justify-content:space-between;margin:0}}
+
+@media (width>760px){.hero-actions{flex-wrap:wrap;gap:12px 14px}}
