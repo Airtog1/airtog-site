@@ -89,9 +89,9 @@ for(const s of[-1,1]){const x=s*6.3,len=Math.hypot(NR*1.65,(NR-1)*.36);
  for(let r=0;r<NR;r+=2)add(new T.CylinderGeometry(.025,.025,1,8),brass,x,ry(r)+.5,rz(r))}
 
 /* media */
-const NAMES={muirfield:"Muirfield",northberwick:"North Berwick",swinley:"Swinley Forest",standrews:"St Andrews",rsg:"Royal St George's",kingsbarns:"Kingsbarns",ganton:"Ganton",ballybunion:"Ballybunion",portmarnock:"Portmarnock",lofoten:"Lofoten Links",portstewart:"Portstewart",cinque:"Royal Cinque Ports",enodoc:"St Enodoc",ballyliffin:"Ballyliffin",camberley:"Camberley Heath",depan:"De Pan",perranporth:"Perranporth",sheringham:"Sheringham"},KEYS=Object.keys(NAMES);
+const NAMES={muirfield:"Muirfield",northberwick:"North Berwick",swinley:"Swinley Forest",standrews:"St Andrews",rsg:"Royal St George's",kingsbarns:"Kingsbarns",ganton:"Ganton",ballybunion:"Ballybunion",portmarnock:"Portmarnock",lofoten:"Lofoten Links",cinque:"Royal Cinque Ports",enodoc:"St Enodoc",ballyliffin:"Ballyliffin",camberley:"Camberley Heath",depan:"De Pan",perranporth:"Perranporth",sheringham:"Sheringham"},KEYS=Object.keys(NAMES);
 const COURSES=["Ballybunion","Camberley Heath","De Pan","Ganton","Kingsbarns","Lofoten Links","Muirfield","North Berwick","Perranporth","Portmarnock","Portstewart","Royal Cinque Ports","Royal St George's","St Andrews","St Enodoc","Swinley Forest"];
-const PHOTOS=[];for(let j=0;j<4;j++)for(const c of[6,7,15,13,0,5,4,8,3,11,12,9,10,14,2,1])PHOTOS.push([String(c).padStart(2,"0")+"-"+j,COURSES[c]]);
+const PHOTOS=[];for(let j=0;j<4;j++)for(const c of[6,7,15,13,0,5,4,8,3,11,12,9,10,14,2,1])if(c!==10)PHOTOS.push([String(c).padStart(2,"0")+"-"+j,COURSES[c]]);
 const IG="https://www.instagram.com/",CAMPS=[
 ["North Berwick Golf Club","Social campaign","07-0","reel/DbGOhaPuDRU/"],["Gullane Golf Club","Social campaign",null,"reel/DaA47XcCcXi/"],
 ["Royal Cinque Ports Golf Club","Social campaign","11-0","reel/Dbtn_JyRg_B/"],["De Pan Golf Club","Social campaign","02-0","reel/DYSiHhXoBtd/"],
@@ -102,7 +102,7 @@ let ca=0,caAt=0;
 const photos={};let pi=0,flip=0;
 const load=k=>{if(!photos[k]){const im=photos[k]=new Image();fetch("g/"+k+".webp").then(r=>r.blob()).then(b=>im.src=URL.createObjectURL(b)).catch(()=>{})}return photos[k]};
 const photo=i=>load(PHOTOS[i%PHOTOS.length][0]);
-const blob=async f=>URL.createObjectURL(await(await fetch("../gallery/"+f)).blob());
+const blob=async f=>URL.createObjectURL(await(await fetch(f==="rsg.mp4"?"intro/screen.mp4":"../gallery/"+f)).blob());
 const stills={},vid=document.createElement("video");vid.muted=true;vid.loop=false;vid.playsInline=true;vid.setAttribute("playsinline","");
 let ci=0,token=0,sel=null,since=0;
 const still=k=>{if(!stills[k]){const im=stills[k]=new Image();blob(k+".jpg").then(u=>im.src=u).catch(()=>{})}return stills[k]};
@@ -136,6 +136,14 @@ function paint(now){if(phase==="camps")return card(now);if(now-since>12000&&phas
    sg.textAlign="left";sg.fillStyle="#fff";sg.font="700 62px system-ui,sans-serif";sg.fillText(phase==="work"?k:"Choose your seat",48,665)}}
  st.needsUpdate=true}
 
+/* projector beam + dust */
+const beamM=new T.MeshBasicMaterial({color:0x9fc4ff,transparent:true,opacity:.028,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
+const A0=[0,6.2,BZ-.2],C=[[-5.8,7.6],[5.8,7.6],[5.8,1.2],[-5.8,1.2]].map(([x,y])=>[x,y,FZ+1]);
+for(let i=0;i<4;i++){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute([...A0,...C[i],...C[(i+1)%4]],3));S.add(new T.Mesh(g,beamM))}
+const DN=420,dp=new Float32Array(DN*3);for(let i=0;i<DN;i++){const t=.3+Math.random()*.7,u=Math.random()*2-1,v=Math.random()*2-1;dp.set([u*5.8*t,6.2+(4.4-6.2+v*3.2)*t,BZ-.2+(FZ+1-BZ)*t],i*3)}
+const dg=new T.BufferGeometry();dg.setAttribute("position",new T.BufferAttribute(dp,3));
+const dust=new T.Points(dg,new T.PointsMaterial({color:0xdbe8ff,size:.028,transparent:true,opacity:.35,map:tex(32,32,(g)=>{const r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,"#fff");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,32,32)}),blending:T.AdditiveBlending,depthWrite:false}));S.add(dust);
+
 /* camera + UI */
 const TIERS=[
 {n:"Photography",i:["Aerial photography","High-resolution stills, up to 100MP","Commercial licence"]},
@@ -163,14 +171,17 @@ cv.onpointermove=e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down
  yaw=Math.max(-.7,Math.min(.7,down.yaw+dx*.004));pitch=Math.max(-.35,Math.min(.35,down.pitch+dy*.003))};
 cv.onpointerup=e=>{if(down&&down.m<8&&sel===null){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const h=ray.intersectObjects(heroes.map(h=>h.g),true).find(h=>h.object.userData.k!==undefined);if(h)choose(h.object.userData.k)}down=null};
 addEventListener("resize",()=>{R.setSize(innerWidth,innerHeight,false);fly(sel===null?home():front(),1)});
-R.setSize(innerWidth,innerHeight,false);fly(home(),3600);play(0);
+R.setSize(innerWidth,innerHeight,false);fly(front(),1);play(KEYS.indexOf("rsg"));
 function frame(ts){const k=Math.min(1,Math.max(0,(ts-t0)/dur)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  now.p.lerpVectors(from.p,to.p,e);now.t.lerpVectors(from.t,to.t,e);now.h=from.h+(to.h-from.h)*e;
  const a=innerWidth/innerHeight;cam.aspect=a;cam.fov=Math.min(92,2*Math.atan(Math.tan(now.h*Math.PI/360)/a)*180/Math.PI);
  const want=document.querySelector(".bar").offsetHeight*.45;lift+=(want-lift)*.08;cam.setViewOffset(innerWidth,innerHeight,0,lift,innerWidth,innerHeight);
- cam.position.copy(now.p);const d=now.t.clone().sub(now.p),sph=new T.Spherical().setFromVector3(d);sph.theta+=yaw;sph.phi=Math.max(.2,Math.min(2.9,sph.phi-pitch));
+ const li=arrive?Math.min(1,(ts-arrive)/2300):0;R.toneMappingExposure=arrive?.25+.9*li*li:.25;
+ dust.position.y=Math.sin(ts/1700)*.08;cam.position.copy(now.p);if(arrive&&li<1)cam.position.y+=Math.sin(li*Math.PI)*(calm?0:1.6);const d=now.t.clone().sub(now.p),sph=new T.Spherical().setFromVector3(d);sph.theta+=yaw;sph.phi=Math.max(.2,Math.min(2.9,sph.phi-pitch));
  cam.lookAt(d.setFromSpherical(sph).add(now.p));cam.updateMatrixWorld();paint(ts);
  heroes.forEach((h,i)=>{const v=V(h.x,2.45+(i===1?.5:0),-4.2).project(cam),b=tags[i];b.style.left=(v.x+1)*innerWidth/2+"px";b.style.top=(1-v.y)*innerHeight/2+"px"});
  R.render(S,cam)}
+let arrive=0;window.enterRoom=ms=>{arrive=performance.now();fly(front(),1);now={p:front().p,t:front().t,h:front().h};fly(home(),ms);play(KEYS.indexOf("rsg"))};
+window.holdRoom=()=>{arrive=0;fly(front(),1)};
 R.setAnimationLoop(frame);
 }
