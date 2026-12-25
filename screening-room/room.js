@@ -128,8 +128,10 @@ function paint(now){if(phase==="camps")return card(now);if(now-since>12000&&phas
  const k=footage(now),t=sel!==null&&TIERS[sel],el=now-began;
  if(phase==="offer"&&el>INTRO){phase="work";began=now;flip=0;play(0);marks()}
  if(phase==="offer"){sg.fillStyle="#0e0907ee";sg.fillRect(0,0,1280,720);sg.textAlign="left";
-  sg.fillStyle="#ffc247";sg.font="800 112px system-ui,sans-serif";sg.fillText(t.n,80,160);sg.fillStyle="#fff";sg.font="54px system-ui,sans-serif";let y=280;
-  t.i.forEach((x,i)=>{sg.globalAlpha=Math.min(1,Math.max(0,(el-500-i*700)/500));sg.fillStyle="#ffc247";sg.fillRect(82,y-24,16,16);sg.fillStyle="#fff";y=wrap(x,128,y,1070,68)+34});sg.globalAlpha=1;
+  sg.fillStyle="#ffc247";sg.font="800 96px system-ui,sans-serif";sg.fillText(t.n,70,125);
+  sg.fillStyle="#d9c7a8";sg.font="38px system-ui,sans-serif";sg.fillText(t.d,72,185);sg.font="46px system-ui,sans-serif";
+  t.i.forEach((x,i)=>{sg.globalAlpha=Math.min(1,Math.max(0,(el-500-i*600)/500));const y=270+i*66;sg.fillStyle="#ffc247";sg.fillRect(74,y-22,14,14);sg.fillStyle="#fff";sg.fillText(x,114,y,1096)});sg.globalAlpha=1;
+  sg.fillStyle="#ffc247";sg.font="700 30px system-ui,sans-serif";sg.fillText("FULLY INCLUSIVE: flights from Malta, accommodation and local transport",72,678,1140);
   sg.fillStyle="#ffc247";sg.fillRect(0,708,1280*el/INTRO,12)}
  else{const intro=phase==="work"&&el<WORK;if(intro){sg.fillStyle="#000a";sg.fillRect(0,0,1280,720);sg.textAlign="center";sg.fillStyle="#fff";sg.font="800 110px system-ui,sans-serif";sg.fillText("MY WORK",640,330);sg.font="46px system-ui,sans-serif";sg.fillStyle="#ffc247";sg.fillText("400 million views",640,430);sg.fillStyle="#fff";sg.fillText("Used by the BBC, Sky Sports and Today's Golfer",640,500)}
   else{const g=sg.createLinearGradient(0,540,0,720);g.addColorStop(0,"#0000");g.addColorStop(1,"#000d");sg.fillStyle=g;sg.fillRect(0,540,1280,180);
@@ -146,9 +148,9 @@ const dust=new T.Points(dg,new T.PointsMaterial({color:0xdbe8ff,size:.028,transp
 
 /* camera + UI */
 const TIERS=[
-{n:"Photography",i:["Aerial photography","High-resolution stills, up to 100MP","Commercial licence"]},
-{n:"Film",i:["Everything in Photography","Cinematic film in 6K or 4K","Full post-production"]},
-{n:"Campaign",i:["Everything in Film","FPV flyovers, conditions permitting","Tailored edits for website, social media and launches"]}];
+{n:"Tee Off",d:"Focused hero-content shoot",i:["Up to 90 minutes flight time","Up to 40 finished aerial photos","60-90 sec promotional film","3-4 signature holes / key areas","3-day target delivery"]},
+{n:"Fairway",d:"Expanded course campaign · Most popular",i:["Up to 3 hours flight time","60+ finished aerial photos","2-3 minute cinematic film","Flyovers for up to 9 holes","Vertical social edits","4K + 6K master delivery"]},
+{n:"Championship",d:"Complete 18-hole content library",i:["Up to 6 hours on-course coverage","Full 18-hole flyover collection","100+ finished aerial photos","Clubhouse, practice & facilities","3-4 minute cinematic film","Short-form social clips"]}];
 const V=(x,y,z)=>new T.Vector3(x,y,z),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const home=()=>innerWidth<innerHeight?{p:V(0,5.6,2.2),t:V(0,2,-9),h:60}:{p:V(0,5,1.6),t:V(0,2,-9),h:76};
 const front=()=>{const h=Math.min(innerWidth<innerHeight?64:80,2*Math.atan(Math.tan(46*Math.PI/180)*innerWidth/innerHeight)*180/Math.PI),d=6.2/Math.tan(h*Math.PI/360);return{p:V(0,4.35,FZ+.6+d),t:V(0,4.35,FZ),h}};
